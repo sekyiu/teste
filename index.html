@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Abrir .sb3 no TurboWarp</title>
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; margin: 0; display: grid; place-items: center; min-height: 100vh; }
+    .box { width: min(720px, 92vw); border: 1px solid #ddd; border-radius: 14px; padding: 18px; }
+    h1 { margin: 0 0 8px 0; font-size: 22px; }
+    p { margin: 6px 0; color: #555; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    button, a.btn {
+      padding: 10px 12px; border-radius: 10px; border: 1px solid #222; background: #fff; cursor: pointer;
+      text-decoration: none; color: #111; display: inline-block;
+    }
+    code { background: #f6f6f6; padding: 2px 6px; border-radius: 6px; }
+    .muted { color:#666; font-size: 14px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Teste de atividade.</h1>
+    <p>Este site hospeda o arquivo <code>atividade.sb3</code> e abre no TurboWarp em nova aba.</p>
+
+    <div class="row">
+      <button id="open">Abrir no TurboWarp</button>
+      <a class="btn" id="download" href="./atividade.sb3" download>Baixar .sb3</a>
+    </div>
+
+    <p class="muted" id="urlInfo"></p>
+  </div>
+
+  <script>
+    // URL pública do sb3 (depois de publicado no GitHub Pages, isso vira a URL final)
+    const sb3Url = new URL("./atividade.sb3", window.location.href).toString();
+
+    // TurboWarp (editor) - abrir fora de iframe
+    const twUrl = `https://turbowarp.org/editor?project_url=${encodeURIComponent(sb3Url)}`;
+
+    document.getElementById("open").addEventListener("click", () => {
+      window.open(twUrl, "_blank", "noopener,noreferrer");
+    });
+
+    document.getElementById("urlInfo").textContent =
+      "URL do .sb3 (após publicar): " + sb3Url;
+  </script>
+</body>
+</html>
